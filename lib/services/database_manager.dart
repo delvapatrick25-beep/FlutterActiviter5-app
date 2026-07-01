@@ -1,9 +1,17 @@
+import 'dart:io' show Platform;
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import '../modele/redacteur.dart';
 
 class DatabaseManager {
   static Database? _database;
+
+  DatabaseManager() {
+    if (Platform.isAndroid || Platform.isIOS) return;
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  }
 
   Future<Database> get database async {
     if (_database != null) return _database!;

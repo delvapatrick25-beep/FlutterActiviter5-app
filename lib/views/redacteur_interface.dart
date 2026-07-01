@@ -142,7 +142,14 @@ class _RedacteurInterfaceState extends State<RedacteurInterface> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const Icon(Icons.search, color: Colors.white),
         title: const Text('Gestion des rédacteurs'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.menu, color: Colors.white),
+            onPressed: () {},
+          ),
+        ],
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: Padding(

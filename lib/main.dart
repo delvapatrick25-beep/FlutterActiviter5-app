@@ -13,9 +13,12 @@ class MonApplication extends StatelessWidget {
     return MaterialApp(
       title: 'Gestion des rédacteurs',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromARGB(255, 154, 2, 80),
+        ),
         useMaterial3: true,
       ),
+      debugShowCheckedModeBanner: false,
       home: const RedacteurInterface(),
     );
   }
